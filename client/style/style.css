@@ -1,0 +1,31 @@
+h1,
+h2,
+h3,
+h4 {
+    font-family: Georgia, serif;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+
+h2 {
+    font-size: 2em;
+}
+
+h3 {
+    font-size: 1.5em;
+}
+
+h4 {
+    font-size: 1.25em;
+}
+
+p,
+button {
+    font-size: 1em;
+}
+
+footer {
+    font-size: 0.875em;
+}
