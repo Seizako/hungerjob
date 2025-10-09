@@ -31,3 +31,26 @@ footer {
 }
 
 header {color: #003a9b;}
+
+main {
+    padding: 5% 0;
+    background-color: #F9F9FC;
+
+}
+.container-add{
+    background-color: #003a9b;
+    margin: 0 25%;
+    padding: 1%;
+    border: solid 1px #E4144F;
+}
+
+.container-add-item {
+    background-color: #E4144F;
+    color: white;
+    padding: 0 2% 2%;
+}
+
+.add-item-content {
+    background-color: white;
+    color: black;
+}
