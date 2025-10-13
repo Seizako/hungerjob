@@ -1,5 +1,3 @@
-// /client/js/main.js
-
 document.addEventListener("DOMContentLoaded", async () => {
   const mainContainer = document.querySelector("main");
 
