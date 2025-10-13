@@ -31,3 +31,62 @@ footer {
 }
 
 header {color: #003a9b;}
+
+main {
+    padding: 2.5% 0;
+    background-color: #F9F9FC;
+
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background-color: #E4144F;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  opacity: 0.7;
+  margin: 10px 0 20px;
+  border-radius: 2px;
+}
+
+.btn-learn-more {
+    display: flex;
+    justify-self: anchor-center;
+    padding: 5px 10px;
+    cursor: pointer;
+    gap: 10px;
+    align-items: baseline;
+    width: auto;
+    border-radius: 10px;
+    background-color:#003A9B ;
+    border: 1px solid black;
+    color: aliceblue;
+}
+.arrow-down {
+    height: 0;
+    border-right: 7px solid transparent;
+    border-left: 7px solid transparent;
+    
+    border-top: 8px solid aliceblue;
+} 
+ 
+.container-add{
+    background-color: #003a9b;
+    margin: 0 25%;
+    padding: 1% 1% 0;
+    border: solid 1px #E4144F;
+}
+
+.container-detail {
+    padding: .5% 2% ;
+}
+
+.container-add-item {
+    background-color: #E4144F;
+    color: white;
+    padding: 0 2% 2%;
+}
+
+.add-item-content {
+    background-color: white;
+    color: black;
+}
