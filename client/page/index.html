@@ -1,59 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../style/style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <title>Hunger Job</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunger Job</title>
+  <link rel="stylesheet" href="../style/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body>
-    <header>
-        <script src="../js/header.js"></script>
-    </header>
-    <main>
-        <div class="container-add">
-            <div class="container-add-item">
-                <div class="flex p-2 justify-between">
-                    <h4>Titre de l'offre</h4>
-                    <p>Du 10/10/2025 au 10/01/2026</p>
-                    <aside>
-                        disponible 
-                        <span class="inline-flex items-center justify-center w-6 h-6 text-sm font-semibold rounded-full bg-[#003a9b]">
-                        <svg class="w-2.5 h-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 12">
-                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5.917 5.724 10.5 15 1.5"/>
-                        </svg>
-                    </aside>
-                </div>
-                <div class="p-2 add-item-content">
-                    <div class="flex justify-between">
-                        <p>13 rue rivolis</p>
-                        <p><em>il y a 4 jours</em></p>
-                        <p>3 mois</p>
-                    </div>
-                    <div class="flex justify-between mt-2">
-                        <h5>À propos de l'offre d'emploi :</h5>
-                        <p>CDD</p>
-                    </div>
-                    <div class="mt-4 w-3/4">
-                        <h4>SMDC LOGISTIQUE<hr></h4>
-                        <p class="text-pretty mt-2">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Dicta officia ea saepe error explicabo a totam cumque debitis tenetur harum eaque, laborum dolorem esse sint sit minima non accusantium reiciendis, necessitatibus corporis, consectetur mollitia dolore! Nobis nemo quasi consequatur. Quidem, fugiat distinctio! Ut exercitationem quis possimus repudiandae natus recusandae fuga!</p>
-                    </div>
-                    <button class="btn-learn-more mt-2">
-                        Learn more
-                        <div class="arrow-down"></div>
-                    </button>
-                </div>
-            </div>
-            <div class="text-white flex justify-end gap-4 items-center container-detail">
-                <aside><em>2 posts disponibles</em></aside>
-                <aside class="pr-2"><em>10 candidatures</em></aside>
-            </div>
-        </div>
-    </main>
-    <script src="/client/js/main.js"></script>
+<body class="bg-gray-50 text-gray-800">
+  <header>
+    <script src="../js/header.js"></script>
+  </header>
+
+  <main class="p-4">
+    <div class="flex flex-col items-center justify-center h-64">
+      <div class="w-12 h-12 border-4 border-gray-300 border-t-[#003a9b] rounded-full animate-spin"></div>
+      <p class="mt-4 text-gray-600">Chargement des offres...</p>
+    </div>
+  </main>
+
+  <script src="/client/js/main.js"></script>
 </body>
 
 </html>
