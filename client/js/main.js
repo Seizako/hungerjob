@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   mainContainer.innerHTML = `
     <div class="flex flex-col items-center justify-center h-64">
       <div class="w-12 h-12 border-4 border-gray-300 border-t-[#003a9b] rounded-full animate-spin"></div>
-      <p class="mt-4 text-gray-600">Chargement des offres...</p>
+      <p class="mt-4 text-gray-600">Loading offers...</p>
     </div>
   `;
 
@@ -13,14 +13,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const response = await fetch(url);
 
-    if (!response.ok) throw new Error("Erreur de réponse serveur");
+    if (!response.ok) throw new Error("Server response error");
 
     const data = await response.json();
     mainContainer.innerHTML = "";
     if (!data || data.length === 0) {
       mainContainer.innerHTML = `
         <div class="text-center text-gray-500 mt-10">
-          <p>Aucune annonce trouvée pour le moment.</p>
+          <p>No ads found at this time.</p>
         </div>
       `;
       return;
@@ -31,11 +31,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             <div class="container-add-item">
                 <div class="flex p-2 justify-between">
                     <h4>${ad.title}</h4>
-                    <p>Du ${formatDate(ad.start_date)} au ${formatDate(ad.end_date)}</p>
+                    <p>Form ${formatDate(ad.start_date)} to ${formatDate(ad.end_date)}</p>
                     <aside>
-                        ${ad.status === 'OUVERT' ? 'Disponible' : 'Fermé'}
+                        ${ad.status === 'OPEN' ? 'Available' : 'Closed'}
                           <span class="inline-flex items-center justify-center w-6 h-6 text-sm font-semibold rounded-full ${
-                            ad.status === 'OUVERT' ? 'bg-[#003a9b]' : 'bg-gray-400'
+                            ad.status === 'OPEN' ? 'bg-[#003a9b]' : 'bg-gray-400'
                           }">
                             <svg class="w-2.5 h-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 12">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5.917 5.724 10.5 15 1.5"/>
@@ -45,17 +45,17 @@ document.addEventListener("DOMContentLoaded", async () => {
                 </div>
                 <div class="p-2 add-item-content">
                     <div class="flex justify-between">
-                        <p>${ad.company_address || 'Adresse non renseignée'}</p>
+                        <p>${ad.company_address || 'Address not provided'}</p>
                         <p><em>${formatSince(ad.create_date)}</em></p>
                         <p>${getContractDuration(ad.start_date, ad.end_date)}</p>
                     </div>
                     <div class="flex justify-between mt-2">
-                        <h5>À propos de l'offre d'emploi :</h5>
+                        <h5>About the job offer :</h5>
                         <p>${ad.contract_type || '—'}</p>
                     </div>
                     <div class="mt-4 w-3/4">
-                        <h4>${ad.company_name || 'Entreprise inconnue'}<hr></h4>
-                        <p class="text-pretty mt-2">${ad.description || 'Pas de description.'}</p>
+                        <h4>${ad.company_name || 'Unknown company'}<hr></h4>
+                        <p class="text-pretty mt-2">${ad.description || 'No description.'}</p>
                     </div>
                     <button class="btn-learn-more mt-2">
                         Learn more
@@ -64,18 +64,18 @@ document.addEventListener("DOMContentLoaded", async () => {
                 </div>
             </div>
             <div class="text-white flex justify-end gap-4 items-center container-detail">
-                <aside><em>${ad.contract_number || 0} poste${ad.contract_number > 1 ? 's' : ''} disponible${ad.contract_number > 1 ? 's' : ''}</em></aside>
-                <aside class="pr-2"><em>${ad.candidate_number || 0} candidature${ad.candidate_number > 1 ? 's' : ''}</em></aside>
+                <aside><em>${ad.contract_number || 0} position${ad.contract_number > 1 ? 's' : ''} available${ad.contract_number > 1 ? 's' : ''}</em></aside>
+                <aside class="pr-2"><em>${ad.candidate_number || 0} application${ad.candidate_number > 1 ? 's' : ''}</em></aside>
             </div>
         </div>
       `;
       mainContainer.insertAdjacentHTML("beforeend", template);
     });
   } catch (err) {
-    console.error("Erreur :", err);
+    console.error("Error :", err);
     mainContainer.innerHTML = `
       <div class="text-center text-red-500 mt-10">
-        <p>Une erreur est survenue lors du chargement des annonces.</p>
+        <p>An error occurred while loading the advertisements.</p>
       </div>
     `;
   }
@@ -94,7 +94,7 @@ function getContractDuration(start, end) {
   const startDate = new Date(start);
   const endDate = new Date(end);
   const diff = (endDate - startDate) / (1000 * 60 * 60 * 24 * 30);
-  return `${Math.round(diff)} mois`;
+  return `${Math.round(diff)} month(s)`;
 }
 function formatSince(dateStr) {
   if (!dateStr) {
@@ -109,11 +109,11 @@ function formatSince(dateStr) {
   const diffDays = Math.floor((nowOnly - dateOnly) / (1000 * 60 * 60 * 24));
 
   if (diffDays === 0) {
-     return "Crée aujourd'hui";
+     return "Created today";
   }
   if (diffDays === 1) {
-     return "Crée il y a 1 jour";
+     return "Created 1 day ago";
   }
 
-  return `Crée il y a ${diffDays} jours`;
+  return `Created ${diffDays} days ago`;
 }

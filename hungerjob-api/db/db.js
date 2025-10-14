@@ -13,10 +13,10 @@ const db = mysql.createConnection({
 
 db.connect((err) => {
   if (err) {
-    console.error('❌ Erreur de connexion MySQL :', err);
+    console.error('❌ MySQL connection error :', err);
     return;
   }
-  console.log('✅ Connecté à la base MySQL');
+  console.log('✅ Connected to the MySQL database');
 });
 
 module.exports = db;
