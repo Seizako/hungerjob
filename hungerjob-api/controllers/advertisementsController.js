@@ -33,7 +33,7 @@ exports.getAllAdvertisements = async (req, res) => {
     `);
     res.json(rows);
   } catch (err) {
-    console.error('Erreur SQL :', err);
-    res.status(500).json({ error: 'Erreur serveur' });
+    console.error('SQL error :', err);
+    res.status(500).json({ error: 'Server error' });
   }
 };
