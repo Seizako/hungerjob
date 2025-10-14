@@ -33,9 +33,9 @@ document.addEventListener("DOMContentLoaded", async () => {
                     <h4>${ad.title}</h4>
                     <p>Form ${formatDate(ad.start_date)} to ${formatDate(ad.end_date)}</p>
                     <aside>
-                        ${ad.status === 'OPEN' ? 'Available' : 'Closed'}
+                        ${ad.status === 'OUVERT' ? 'Available' : 'Closed'}
                           <span class="inline-flex items-center justify-center w-6 h-6 text-sm font-semibold rounded-full ${
-                            ad.status === 'OPEN' ? 'bg-[#003a9b]' : 'bg-gray-400'
+                            ad.status === 'OUVERT' ? 'bg-[#003a9b]' : 'bg-gray-400'
                           }">
                             <svg class="w-2.5 h-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 12">
                                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5.917 5.724 10.5 15 1.5"/>
