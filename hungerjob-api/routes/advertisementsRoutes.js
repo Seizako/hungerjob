@@ -4,4 +4,6 @@ const advertisementsController = require('../controllers/advertisementsControlle
 
 router.get('/getAllAdvertisements', advertisementsController.getAllAdvertisements);
 
+router.get('/getAdvertisementById', advertisementsController.getAdvertisementById);
+
 module.exports = router;

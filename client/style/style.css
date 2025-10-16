@@ -48,6 +48,15 @@ hr {
   border-radius: 2px;
 }
 
+dl > dt {
+  font-weight: normal;
+  font-style: oblique;
+}
+
+dd {
+  margin-bottom: 1rem;
+}
+
 .btn-learn-more {
     display: flex;
     justify-self: anchor-center;
