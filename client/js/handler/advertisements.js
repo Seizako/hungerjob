@@ -233,4 +233,3 @@ function displayAd(ad) {
         await getAllAdvertisements(getAdvertisementById);
     })
 }
-
