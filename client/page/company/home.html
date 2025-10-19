@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your offers</title>
+  <link rel="stylesheet" href="/client/style/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+  <header>
+    <script src="/client/js/header.js"></script>
+  </header>
+
+  <main class="p-4 flex flex-col gap-2" id="main-content">
+    <div class="flex flex-col items-center justify-center h-64">
+      <div class="w-12 h-12 border-4 border-gray-300 border-t-[#003a9b] rounded-full animate-spin"></div>
+      <p class="mt-4 text-gray-600">Loading you ads...</p>
+    </div>
+  </main>
+
+  <script src="/client/js/authGuard.js"></script>
+  <script type="module" src="/client/js/page/company/company.js"></script>
+
+</body>
+</html>

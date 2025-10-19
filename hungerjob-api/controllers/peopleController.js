@@ -17,7 +17,11 @@ exports.postNewPeople = async (req, res) => {
       sex,
       intro,
       description,
-      accountType
+      accountType,
+      company_name,
+      company_sector,
+      company_website,
+      company_description
     } = req.body;
 
     if (!firstname || !lastname || !email || !password) {
@@ -31,35 +35,75 @@ exports.postNewPeople = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    let peopleId = null;
+    let companyId = null;
+
+    if (accountType === "professional") {
+      const [companyResult] = await db.promise().query(
+        `INSERT INTO companies (name, sector, website, address, description)
+         VALUES (?, ?, ?, ?, ?)`,
+        [
+          company_name || null,
+          company_sector || null,
+          company_website || null,
+          address || null,
+          company_description || null,
+        ]
+      );
+      companyId = companyResult.insertId;
+      console.log("Company created with id:", companyId);
+    }
+
     const [result] = await db.promise().query(
       `INSERT INTO people 
-        (firstName, lastName, email, password, phone, address, birthdate, sex, intro, description, role)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [firstname, lastname, email, hashedPassword, phone, address, birthdate, sex, intro, description, accountType]
+        (firstName, lastName, email, password, phone, address, birthdate, sex, intro, description, role, companie_id)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        firstname,
+        lastname,
+        email,
+        hashedPassword,
+        phone,
+        address,
+        birthdate,
+        sex,
+        intro || null,
+        description || null,
+        accountType, 
+        companyId,
+      ]
     );
 
-    const peopleId = result.insertId;
+    peopleId = result.insertId;
+    console.log(`User ${peopleId} created (${accountType})`);
 
-    const resumeFile = req.files?.['resume']?.[0];
-    const coverLetterFile = req.files?.['cover_letter']?.[0];
+    if (accountType !== "professional") {
+      const resumeFile = req.files?.['resume']?.[0];
+      const coverLetterFile = req.files?.['cover_letter']?.[0];
 
-    let resumeBuffer = null;
-    let coverLetterBuffer = null;
+      let resumeBuffer = null;
+      let coverLetterBuffer = null;
 
-    if (resumeFile) resumeBuffer = fs.readFileSync(resumeFile.path);
-    if (coverLetterFile) coverLetterBuffer = fs.readFileSync(coverLetterFile.path);
+      if (resumeFile) resumeBuffer = fs.readFileSync(resumeFile.path);
+      if (coverLetterFile) coverLetterBuffer = fs.readFileSync(coverLetterFile.path);
 
-    await db.promise().query(
-      `INSERT INTO documents (people_id, resume, cover_letter)
-       VALUES (?, ?, ?)`,
-      [peopleId, resumeBuffer, coverLetterBuffer]
-    );
+      await db.promise().query(
+        `INSERT INTO documents (people_id, resume, cover_letter)
+         VALUES (?, ?, ?)`,
+        [peopleId, resumeBuffer, coverLetterBuffer]
+      );
 
-    console.log(`User ${peopleId} created with documents stored in BLOBs.`);
+      console.log(`Documents saved for user ${peopleId}`);
+    }
+
     return res.status(201).json({
       success: true,
-      message: "User created successfully",
-      userId: peopleId
+      message:
+        accountType === "professional"
+          ? "Professional account and company created successfully!"
+          : "User created successfully",
+      userId: peopleId,
+      companyId: companyId || null,
     });
 
   } catch (err) {
@@ -117,8 +161,11 @@ exports.loginUser = async (req, res) => {
         intro: user.intro,
         description: user.description,
         role: user.role,
+        sex: user.sex,
+        birthdate: user.birthdate,
         hasResume,
-        hasCoverLetter
+        hasCoverLetter,
+        company_id: user.companie_id || null
       },
     });
 
