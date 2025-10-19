@@ -17,9 +17,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   await getCompanyAdvertisements(user.company_id, token);
 });
 
-// ===========================================================
-// 📦 Fetch toutes les offres de la compagnie
-// ===========================================================
 async function getCompanyAdvertisements(companyId, token) {
   try {
     const res = await fetch(`${API_URL}getAdvertisementsByCompany/${companyId}`, {
@@ -52,7 +49,6 @@ async function getCompanyAdvertisements(companyId, token) {
 
     data.forEach(ad => container.insertAdjacentHTML("beforeend", createAdCard(ad)));
 
-    // Boutons d'action
     document.querySelectorAll(".btn-view").forEach(btn =>
       btn.addEventListener("click", () => viewOffer(btn.dataset.id, token))
     );
@@ -64,8 +60,9 @@ async function getCompanyAdvertisements(companyId, token) {
     );
 
     document.getElementById("create-offer").addEventListener("click", () => {
-      window.location.href = "/client/page/offers/createOffer.html";
+      window.location.href = "/client/page/company/dashboard.html";
     });
+
   } catch (err) {
     console.error("Error loading company ads:", err);
     mainContainer.innerHTML = `
@@ -75,9 +72,6 @@ async function getCompanyAdvertisements(companyId, token) {
   }
 }
 
-// ===========================================================
-// 🧱 Template carte d’offre (même design que le front public)
-// ===========================================================
 function createAdCard(ad) {
   return `
     <div class="border-4 border-[#003a9b] rounded-xl shadow-lg w-11/12 sm:w-4/5 mx-auto my-6 p-1 bg-[#003a9b] hover:scale-[1.01] transition-transform duration-200">
@@ -120,7 +114,6 @@ function createAdCard(ad) {
   `;
 }
 
-
 async function viewOffer(adId, token) {
   try {
     const res = await fetch(`${API_URL}getAdvertisementById?data_index=${adId}`, {
@@ -140,9 +133,6 @@ function editOffer(adId) {
   window.location.href = `/client/page/offers/editOffer.html?id=${adId}`;
 }
 
-// ===========================================================
-// ❌ Delete offer
-// ===========================================================
 async function deleteOffer(adId, token) {
   if (!confirm("Are you sure you want to delete this offer?")) return;
 
@@ -161,9 +151,6 @@ async function deleteOffer(adId, token) {
   }
 }
 
-// ===========================================================
-// 📅 Format utils (copiés du front public pour cohérence)
-// ===========================================================
 function formatDate(dateStr) {
   if (!dateStr) return "-";
   const date = new Date(dateStr);
