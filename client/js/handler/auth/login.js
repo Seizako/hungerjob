@@ -81,7 +81,11 @@ export async function getUser() {
                 localStorage.setItem("user", JSON.stringify(data.user));
 
                 alert("Login successful! Redirecting...");
-                window.location.href = "/client/";
+                if (data.user.role === "professional") {
+                  window.location.href = "/client/page/company/home.html";
+                } else {
+                  window.location.href = "/client/";
+                }
             } else {
                 alert("Login successful!");
                 window.location.href = "/client/";

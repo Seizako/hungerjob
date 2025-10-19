@@ -94,7 +94,7 @@ form > input {
   object-fit: cover;
 }
 
-.btn-learn-more {
+.btn-learn-more,.btn-apply,.btn-return {
     display: flex;
     justify-self: anchor-center;
     padding: 5px 10px;

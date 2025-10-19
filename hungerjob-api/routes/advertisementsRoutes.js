@@ -14,4 +14,6 @@ router.patch('/patchAdvertisement/:id', advertisementsController.patchAdvertisem
 
 router.delete('/deleteAdvertisement/:id', advertisementsController.deleteAdvertisement);
 
+router.get("/getAdvertisementsByCompany/:companyId", advertisementsController.getAdvertisementsByCompany);
+
 module.exports = router;

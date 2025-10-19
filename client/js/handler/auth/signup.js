@@ -9,6 +9,7 @@ export async function createUser(autocompleteAdresse) {
                 </div>
                 <div class="bg-white text-black p-4 sm:p-6 rounded-b-xl">
                     <form id="signup-form" class="flex flex-col items-center gap-6 sm:gap-8 w-full" enctype="multipart/form-data">
+                        <!-- 🧍 Infos personnelles -->
                         <div class="flex flex-col w-full sm:w-3/4">
                             <label for="firstname" class="text-sm sm:text-base font-medium mb-1">Firstname :</label>
                             <input type="text" id="firstname" name="firstname" placeholder="Enter your firstname" required
@@ -26,25 +27,11 @@ export async function createUser(autocompleteAdresse) {
                         </div>
                         <div class="flex flex-col w-full sm:w-3/4">
                             <label for="password" class="text-sm sm:text-base font-medium mb-1">Password :</label>
-                            <input 
-                                type="password" 
-                                id="password" 
-                                name="password" 
-                                placeholder="Enter your password" 
-                                required 
-                                autocomplete="new-password"
-                                class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" 
-                            />
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required
+                                class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" />
                             <label for="confirm-password" class="text-sm sm:text-base font-medium mb-1 mt-2">Confirm password :</label>
-                            <input 
-                                type="password" 
-                                id="confirm-password" 
-                                name="confirm-password" 
-                                placeholder="Confirm your password" 
-                                required 
-                                autocomplete="new-password"
-                                class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" 
-                            />
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required
+                                class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" />
                         </div>
                         <div class="flex flex-col w-full sm:w-3/4">
                             <label for="phone" class="text-sm sm:text-base font-medium mb-1">Phone number :</label>
@@ -75,24 +62,8 @@ export async function createUser(autocompleteAdresse) {
                                 </label>
                             </div>
                         </div>
-                        <div class="flex flex-col w-full sm:w-3/4">
-                            <label for="intro" class="text-sm sm:text-base font-medium mb-1">Introduction :</label>
-                            <textarea id="intro" name="intro" rows="2" class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]"></textarea>
-                        </div>
-                        <div class="flex flex-col w-full sm:w-3/4">
-                            <label for="description" class="text-sm sm:text-base font-medium mb-1">Description :</label>
-                            <textarea id="description" name="description" rows="5" required class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]"></textarea>
-                        </div>
-                        <div class="flex flex-col w-full sm:w-3/4">
-                            <label for="resume" class="text-sm sm:text-base font-medium mb-1">Resume (CV):</label>
-                            <input type="file" id="resume" name="resume" accept="application/pdf"
-                                class="p-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" required />
-                        </div>
-                        <div class="flex flex-col w-full sm:w-3/4">
-                            <label for="cover_letter" class="text-sm sm:text-base font-medium mb-1">Cover Letter:</label>
-                            <input type="file" id="cover_letter" name="cover_letter" accept="application/pdf"
-                                class="p-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" />
-                        </div>
+
+                        <!-- 💼 Type de compte -->
                         <div class="flex flex-col w-full sm:w-3/4 relative">
                             <div class="flex items-center justify-between">
                                 <label for="accountType" class="text-sm sm:text-base font-medium mb-1">Account type :</label>
@@ -100,11 +71,11 @@ export async function createUser(autocompleteAdresse) {
                             </div>
                             <div class="flex justify-around gap-6">
                                 <label class="flex items-center gap-2">
-                                    <input type="radio" name="accountType" value="individual" checked class="accent-[#003a9b]" />
+                                    <input type="radio" name="accountType" value="individual" checked class="account-type accent-[#003a9b]" />
                                     <span>Individual</span>
                                 </label>
                                 <label class="flex items-center gap-2">
-                                    <input type="radio" name="accountType" value="professional" class="accent-[#003a9b]" />
+                                    <input type="radio" name="accountType" value="professional" class="account-type accent-[#003a9b]" />
                                     <span>Professional</span>
                                 </label>
                             </div>
@@ -114,11 +85,59 @@ export async function createUser(autocompleteAdresse) {
                                 <p><strong>Professional:</strong> company or recruiter creating job offers.</p>
                             </div>
                         </div>
+
+                        <!-- 🧍 Section utilisateur -->
+                        <div id="individual-section" class="w-full flex flex-col items-center gap-6 sm:gap-8">
+                            <div class="flex flex-col w-full sm:w-3/4">
+                                <label for="intro" class="text-sm sm:text-base font-medium mb-1">Introduction :</label>
+                                <textarea id="intro" name="intro" rows="2" class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]"></textarea>
+                            </div>
+                            <div class="flex flex-col w-full sm:w-3/4">
+                                <label for="description" class="text-sm sm:text-base font-medium mb-1">Description :</label>
+                                <textarea id="description" name="description" rows="5" required class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]"></textarea>
+                            </div>
+                            <div class="flex flex-col w-full sm:w-3/4">
+                                <label for="resume" class="text-sm sm:text-base font-medium mb-1">Resume (CV):</label>
+                                <input type="file" id="resume" name="resume" accept="application/pdf"
+                                    class="p-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" required />
+                            </div>
+                            <div class="flex flex-col w-full sm:w-3/4">
+                                <label for="cover_letter" class="text-sm sm:text-base font-medium mb-1">Cover Letter:</label>
+                                <input type="file" id="cover_letter" name="cover_letter" accept="application/pdf"
+                                    class="p-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" />
+                            </div>
+                        </div>
+
+                        <!-- 🏢 Section pro -->
+                        <div id="professional-section" class="w-full flex flex-col items-center gap-6 sm:gap-8 hidden">
+                            <div class="flex flex-col w-full sm:w-3/4">
+                                <label for="company_name" class="text-sm sm:text-base font-medium mb-1">Company name :</label>
+                                <input type="text" id="company_name" name="company_name" placeholder="Enter your company name"
+                                    class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" />
+                            </div>
+                            <div class="flex flex-col w-full sm:w-3/4">
+                                <label for="company_sector" class="text-sm sm:text-base font-medium mb-1">Activity sector :</label>
+                                <input type="text" id="company_sector" name="company_sector" placeholder="e.g. Technology, Finance, Education..."
+                                    class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" />
+                            </div>
+                            <div class="flex flex-col w-full sm:w-3/4">
+                                <label for="company_description" class="text-sm sm:text-base font-medium mb-1">Company description :</label>
+                                <textarea id="company_description" name="company_description" rows="4" placeholder="Describe your company..."
+                                    class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]"></textarea>
+                            </div>
+                            <div class="flex flex-col w-full sm:w-3/4">
+                                <label for="company_website" class="text-sm sm:text-base font-medium mb-1">Website :</label>
+                                <input type="url" id="company_website" name="company_website" placeholder="https://example.com"
+                                    class="p-2 sm:p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-[#003a9b]" />
+                            </div>
+                        </div>
+
                         <button type="submit"
                             class="w-3/4 sm:w-2/3 md:w-1/2 lg:w-1/3 px-6 py-2 text-white bg-[#003a9b] hover:bg-[#002b75] rounded-full shadow-md transition-all duration-200">
                             Signup
                         </button>
                     </form>
+
                     <div class="flex flex-col items-center sm:items-end gap-3 mt-6 text-center sm:text-right">
                         <aside class="text-sm text-gray-700">You already have an account?</aside>
                         <a href="/client/page/auth/login.html"
@@ -142,6 +161,32 @@ export async function createUser(autocompleteAdresse) {
     infoBtn.addEventListener("mouseleave", () => {
         tooltip.classList.add("hidden");
         tooltip.classList.remove("opacity-100");
+    });
+
+    const accountTypeRadios = document.querySelectorAll(".account-type");
+    const individualSection = document.getElementById("individual-section");
+    const professionalSection = document.getElementById("professional-section");
+
+    accountTypeRadios.forEach(radio => {
+        radio.addEventListener("change", () => {
+            if (radio.value === "professional" && radio.checked) {
+                individualSection.classList.add("hidden");
+                professionalSection.classList.remove("hidden");
+
+                individualSection.querySelectorAll("[required]").forEach(input => {
+                    input.dataset.wasRequired = "true";
+                    input.removeAttribute("required");
+                });
+            } else {
+                professionalSection.classList.add("hidden");
+                individualSection.classList.remove("hidden");
+
+                individualSection.querySelectorAll("[data-was-required]").forEach(input => {
+                    input.setAttribute("required", "true");
+                    delete input.dataset.wasRequired;
+                });
+            }
+        });
     });
 
     const addressInput = document.getElementById("addres");
@@ -183,29 +228,23 @@ export async function createUser(autocompleteAdresse) {
         }
 
         try {
-            console.log("Envoi du formulaire...");
             const response = await fetch("http://localhost:3000/api/people/register", {
                 method: "POST",
                 body: formData
             });
-        
-            console.log("Réponse reçue:", response);
-        
-            let dataText = await response.text();
-            console.log("Réponse brute:", dataText);
-        
+
+            const text = await response.text();
             let data;
             try {
-                data = JSON.parse(dataText);
+                data = JSON.parse(text);
             } catch {
-                data = { message: dataText };
+                data = { message: text };
             }
+
             if (response.ok) {
                 alert(data.message || "Account created successfully!");
-                console.log("Redirection vers la page login...");
                 window.location.href = "/client/page/auth/login.html";
             } else {
-                console.error("Erreur backend:", data);
                 alert(`Error: ${data.error || "Unknown server error"}`);
             }
         } catch (err) {

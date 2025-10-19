@@ -215,3 +215,29 @@ exports.deleteAdvertisement = async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 };
+
+exports.getAdvertisementsByCompany = async (req, res) => {
+  try {
+    const { companyId } = req.params;
+
+    if (!companyId) {
+      return res.status(400).json({ error: "Missing company ID" });
+    }
+
+    const [rows] = await db
+      .promise()
+      .query(
+        `SELECT * FROM advertisements WHERE company_id = ? ORDER BY create_date DESC`,
+        [companyId]
+      );
+
+    if (!rows.length) {
+      return res.status(200).json([]);
+    }
+
+    res.status(200).json(rows);
+  } catch (err) {
+    console.error("Error fetching company ads:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+};

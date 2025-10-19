@@ -1,32 +1,43 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const header = document.querySelector("header");
+
   const navbar = await fetch("/client/components/header.html");
   const response = await navbar.text();
   header.innerHTML = response;
 
   const navLinks = document.getElementById("nav-links");
+  if (!navLinks) {
+    console.error("⚠️ nav-links introuvable dans header.html");
+    return;
+  }
+
   const token = localStorage.getItem("token");
   const role = localStorage.getItem("role");
+  const currentPage = window.location.pathname.split("/").pop();
 
-  const linkClass = "relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[2px] after:bg-[#003a9b] hover:after:w-full after:transition-all after:duration-300";
+  const linkClassBase =
+    "relative after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[2px] after:bg-[#003a9b] hover:after:w-full after:transition-all after:duration-300";
+  const activeClass = "text-[#003a9b] font-semibold after:w-full";
+
+  const createLink = (href, text) => {
+    const isActive = currentPage && href.endsWith(currentPage);
+    const linkClass = isActive ? `${linkClassBase} ${activeClass}` : linkClassBase;
+    return `<a href="${href}" class="${linkClass}">${text}</a><p>|</p>`;
+  };
 
   if (token) {
     if (role === "professional") {
       navLinks.innerHTML = `
-        <a href="/client/page/dashboard.html" class="${linkClass}">Dashboard</a>
-        <p>|</p>
-        <a href="/client/page/my-offers.html" class="${linkClass}">My offers</a>
-        <p>|</p>
+        ${createLink("/client/page/dashboard.html", "Dashboard")}
+        ${createLink("/client/page/my-offers.html", "My offers")}
         <button id="logout-btn" class="text-red-600 font-semibold cursor-pointer hover:underline hover:opacity-90 transition-opacity duration-200">
           Logout
         </button>
       `;
     } else {
       navLinks.innerHTML = `
-        <a href="/client/page/dashboard.html" class="${linkClass}">Dashboard</a>
-        <p>|</p>
-        <a href="/client/page/profile.html" class="${linkClass}">Profile</a>
-        <p>|</p>
+        ${createLink("/client/page/dashboard.html", "Dashboard")}
+        ${createLink("/client/page/profile.html", "Profile")}
         <button id="logout-btn" class="text-red-600 font-semibold cursor-pointer hover:underline hover:opacity-90 transition-opacity duration-200">
           Logout
         </button>
@@ -37,6 +48,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     logoutBtn.addEventListener("click", () => {
       localStorage.removeItem("token");
       localStorage.removeItem("role");
+      localStorage.removeItem("user");
 
       logoutBtn.disabled = true;
       logoutBtn.textContent = "Logging out...";
@@ -49,11 +61,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   } else {
     navLinks.innerHTML = `
-      <a href="/client/page/auth/signup.html" class="${linkClass}">Sign up</a>
-      <p>|</p>
-      <a href="/client/page/auth/login.html" class="${linkClass}">Log in</a>
-      <p>|</p>
-      <a href="#" class="${linkClass}">Companies</a>
+      ${createLink("/client/page/auth/signup.html", "Sign up")}
+      ${createLink("/client/page/auth/login.html", "Log in")}
+      ${createLink("#", "Companies")}
     `;
   }
 });
