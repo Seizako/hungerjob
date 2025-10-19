@@ -62,7 +62,7 @@ export async function getUser() {
             return;
         }
         try {
-            const response = await fetch("http://localhost:3000/api/users/login", {
+            const response = await fetch("http://localhost:3000/api/people/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -77,11 +77,12 @@ export async function getUser() {
             const data = await response.json();
             if (data.token) {
                 localStorage.setItem("token", data.token);
+                localStorage.setItem("role", data.user.role);
                 alert("Login successful! Redirecting...");
-                window.location.href = "/client/page/dashboard.html";
+                window.location.href = "/client/";
             } else {
                 alert("Login successful!");
-                window.location.href = "/client/page/dashboard.html";
+                window.location.href = "/client/";
             }
         } catch (err) {
             console.error("Login error:", err);
