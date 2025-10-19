@@ -227,7 +227,7 @@ exports.getAdvertisementsByCompany = async (req, res) => {
     const [rows] = await db
       .promise()
       .query(
-        `SELECT * FROM advertisements WHERE company_id = ? ORDER BY create_date DESC`,
+        `SELECT * FROM advertisements WHERE companie_id = ? ORDER BY create_date DESC`,
         [companyId]
       );
 

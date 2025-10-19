@@ -164,7 +164,8 @@ exports.loginUser = async (req, res) => {
         sex: user.sex,
         birthdate: user.birthdate,
         hasResume,
-        hasCoverLetter
+        hasCoverLetter,
+        company_id: user.companie_id || null
       },
     });
 
