@@ -88,4 +88,130 @@ exports.getAdvertisementById = async (req, res) => {
     console.error('SQL error :', err);
     res.status(500).json({ error: 'Server error' });
   }
-}
+};
+  
+exports.createAdvertisement = async (req, res) => {
+  try {
+    const {
+      title,
+      start_date,
+      end_date,
+      status,
+      contract_type,
+      contract_number,
+      description,
+      salary,
+      skill_required,
+      companie_id,
+      participation_number = 0
+    } = req.body;
+
+    const [result] = await db.promise().query(`
+      INSERT INTO advertisements 
+      (title, start_date, end_date, status, contract_type, contract_number, 
+       description, salary, skill_required, companie_id, participation_number, create_date)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
+    `, [title, start_date, end_date, status, contract_type, contract_number, 
+        description, salary, skill_required, companie_id, participation_number]);
+
+    res.status(201).json({
+      message: 'Advertisement created successfully',
+      id: result.insertId
+    });
+  } catch (err) {
+    console.error('SQL error :', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+};
+
+exports.updateAdvertisement = async (req, res) => {
+  try {
+    const data_index = req.params.id;
+    const {
+      title,
+      start_date,
+      end_date,
+      status,
+      contract_type,
+      contract_number,
+      description,
+      salary,
+      skill_required,
+      companie_id
+    } = req.body;
+
+    const [result] = await db.promise().query(`
+      UPDATE advertisements 
+      SET title = ?,
+          start_date = ?,
+          end_date = ?,
+          status = ?,
+          contract_type = ?,
+          contract_number = ?,
+          description = ?,
+          salary = ?,
+          skill_required = ?,
+          companie_id = ?
+      WHERE id = ?
+    `, [title, start_date, end_date, status, contract_type, contract_number,
+        description, salary, skill_required, companie_id, data_index]);
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Advertisement not found' });
+    }
+
+    res.json({ message: 'Advertisement updated successfully' });
+  } catch (err) {
+    console.error('SQL error :', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+};
+
+exports.patchAdvertisement = async (req, res) => {
+  try {
+    const data_index = req.params.id;
+    const updates = req.body;
+
+    const fields = Object.keys(updates);
+    if (fields.length === 0) {
+      return res.status(400).json({ error: 'No fields to update' });
+    }
+
+    const setClause = fields.map(field => `${field} = ?`).join(', ');
+    const values = [...Object.values(updates), data_index];
+
+    const [result] = await db.promise().query(
+      `UPDATE advertisements SET ${setClause} WHERE id = ?`,
+      values
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Advertisement not found' });
+    }
+
+    res.json({ message: 'Advertisement partially updated successfully' });
+  } catch (err) {
+    console.error('SQL error :', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+};
+
+exports.deleteAdvertisement = async (req, res) => {
+  try {
+    const data_index = req.params.id;
+
+    const [result] = await db.promise().query(
+      'DELETE FROM advertisements WHERE id = ?',
+      [data_index]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: 'Advertisement not found' });
+    }
+
+    res.json({ message: 'Advertisement deleted successfully' });
+  } catch (err) {
+    console.error('SQL error :', err);
+    res.status(500).json({ error: 'Server error' });
+  }
+};

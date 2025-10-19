@@ -6,4 +6,12 @@ router.get('/getAllAdvertisements', advertisementsController.getAllAdvertisement
 
 router.get('/getAdvertisementById', advertisementsController.getAdvertisementById);
 
+router.post('/createAdvertisement', advertisementsController.createAdvertisement);
+
+router.put('/updateAdvertisement/:id', advertisementsController.updateAdvertisement);
+
+router.patch('/patchAdvertisement/:id', advertisementsController.patchAdvertisement);
+
+router.delete('/deleteAdvertisement/:id', advertisementsController.deleteAdvertisement);
+
 module.exports = router;
