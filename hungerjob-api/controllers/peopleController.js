@@ -46,12 +46,9 @@ exports.postNewPeople = async (req, res) => {
     let resumeBuffer = null;
     let coverLetterBuffer = null;
 
-    if (resumeFile) {
-      resumeBuffer = fs.readFileSync(resumeFile.path);
-    }
-    if (coverLetterFile) {
-      coverLetterBuffer = fs.readFileSync(coverLetterFile.path);
-    }
+    if (resumeFile) resumeBuffer = fs.readFileSync(resumeFile.path);
+    if (coverLetterFile) coverLetterBuffer = fs.readFileSync(coverLetterFile.path);
+
     await db.promise().query(
       `INSERT INTO documents (people_id, resume, cover_letter)
        VALUES (?, ?, ?)`,
@@ -59,13 +56,12 @@ exports.postNewPeople = async (req, res) => {
     );
 
     console.log(`User ${peopleId} created with documents stored in BLOBs.`);
-    console.log("Sending JSON response now");
-    res.setHeader('Content-Type', 'application/json');
     return res.status(201).json({
       success: true,
       message: "User created successfully",
       userId: peopleId
     });
+
   } catch (err) {
     console.error('SQL error:', err);
     res.status(500).json({ error: 'Server error' });
@@ -92,6 +88,14 @@ exports.loginUser = async (req, res) => {
       return res.status(401).json({ error: "Invalid email or password" });
     }
 
+    const [docs] = await db.promise().query(
+      `SELECT resume, cover_letter FROM documents WHERE people_id = ?`,
+      [user.id]
+    );
+
+    const hasResume = docs.length > 0 && docs[0].resume !== null;
+    const hasCoverLetter = docs.length > 0 && docs[0].cover_letter !== null;
+
     const token = jwt.sign(
       { id: user.id, role: user.role, email: user.email },
       SECRET_KEY,
@@ -99,6 +103,7 @@ exports.loginUser = async (req, res) => {
     );
 
     console.log(`User ${user.email} logged in successfully.`);
+
     res.status(200).json({
       message: "Login successful",
       token,
@@ -107,11 +112,115 @@ exports.loginUser = async (req, res) => {
         firstName: user.firstName,
         lastName: user.lastName,
         email: user.email,
+        phone: user.phone,
+        address: user.address,
+        intro: user.intro,
+        description: user.description,
         role: user.role,
+        hasResume,
+        hasCoverLetter
       },
     });
+
   } catch (err) {
     console.error("Login error:", err);
     res.status(500).json({ error: "Server error" });
+  }
+};
+
+exports.updatePeople = async (req, res) => {
+  try {
+    const userId = req.params.id;
+    const {
+      firstName,
+      lastName,
+      email,
+      phone,
+      address,
+      intro,
+      description,
+      password
+    } = req.body;
+
+    const resumeFile = req.files?.['resume']?.[0];
+    const coverLetterFile = req.files?.['cover_letter']?.[0];
+
+    let resumeBuffer = null;
+    let coverLetterBuffer = null;
+
+    if (resumeFile) resumeBuffer = fs.readFileSync(resumeFile.path);
+    if (coverLetterFile) coverLetterBuffer = fs.readFileSync(coverLetterFile.path);
+
+    let updateQuery = `
+      UPDATE people
+      SET firstName=?, lastName=?, email=?, phone=?, address=?, intro=?, description=?`;
+    const params = [firstName, lastName, email, phone, address, intro, description];
+
+    if (password && password.trim() !== "") {
+      const hashedPassword = await bcrypt.hash(password, 10);
+      updateQuery += `, password=?`;
+      params.push(hashedPassword);
+    }
+
+    updateQuery += ` WHERE id=?`;
+    params.push(userId);
+
+    await db.promise().query(updateQuery, params);
+
+    if (resumeBuffer || coverLetterBuffer) {
+      const [existingDocs] = await db
+        .promise()
+        .query("SELECT id FROM documents WHERE people_id = ?", [userId]);
+
+      if (existingDocs.length > 0) {
+        await db.promise().query(
+          `UPDATE documents
+           SET resume = COALESCE(?, resume),
+               cover_letter = COALESCE(?, cover_letter)
+           WHERE people_id = ?`,
+          [resumeBuffer, coverLetterBuffer, userId]
+        );
+      } else {
+        await db.promise().query(
+          `INSERT INTO documents (people_id, resume, cover_letter)
+           VALUES (?, ?, ?)`,
+          [userId, resumeBuffer, coverLetterBuffer]
+        );
+      }
+    }
+
+    console.log(`User ${userId} updated successfully.`);
+    res.status(200).json({
+      message: "User updated successfully",
+      success: true,
+    });
+  } catch (err) {
+    console.error("Update error:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+};
+
+exports.deletePeople = async (req, res) => {
+  try {
+    const userId = req.params.id;
+
+    if (req.user.id !== parseInt(userId)) {
+      return res.status(403).json({ error: "Unauthorized request" });
+    }
+
+    await db.promise().query("DELETE FROM information WHERE people_id = ?", [userId]);
+    await db.promise().query("DELETE FROM documents WHERE people_id = ?", [userId]);
+
+    await db.promise().query("DELETE FROM people WHERE id = ?", [userId]);
+
+    console.log(`User ${userId} and all related data deleted successfully.`);
+    res.status(200).json({
+      success: true,
+      message: "User and all related data deleted successfully",
+    });
+
+  } catch (err) {
+    console.error("Delete error:", err);
+    res.status(500).json({ error: "Server error during deletion" });
   }
 };

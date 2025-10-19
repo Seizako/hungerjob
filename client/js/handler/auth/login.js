@@ -78,6 +78,8 @@ export async function getUser() {
             if (data.token) {
                 localStorage.setItem("token", data.token);
                 localStorage.setItem("role", data.user.role);
+                localStorage.setItem("user", JSON.stringify(data.user));
+
                 alert("Login successful! Redirecting...");
                 window.location.href = "/client/";
             } else {
