@@ -3,6 +3,8 @@ const cors = require('cors');
 const app = express();
 
 const advertisementsRoutes = require('./routes/advertisementsRoutes');
+const companiesRoutes = require('./routes/companiesRoutes');
+const informationRoutes = require('./routes/informationRoutes');
 const peopleRoutes = require('./routes/peopleRoutes');
 
 app.use(cors({
@@ -15,6 +17,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/advertisements', advertisementsRoutes);
+app.use('/api/companies', companiesRoutes);
+app.use('/api/information', informationRoutes);
 app.use('/api/people', peopleRoutes);
 
 app.use((req, res) => {
