@@ -77,50 +77,45 @@ function displayError() {
 }
 function displayAllAds(ad) {
     const template = `
-        <div class="container-add">
-            <div class="container-add-item">
-                <div class="flex p-2 justify-between">
-                    <h4>${ad.title}</h4>
-                    <p>Form ${formatDate(ad.start_date)} to ${formatDate(ad.end_date)}</p>
-                    <aside>
+        <div class="border-4 border-[#003a9b] rounded-xl shadow-lg w-11/12 sm:w-4/5 mx-auto my-6 p-1 bg-[#003a9b] hover:scale-[1.01] transition-transform duration-200">
+            <div class="bg-[#E4144F] text-white rounded-t-lg flex justify-between items-center p-4">
+                <h3 class="text-lg sm:text-xl font-semibold truncate">${ad.title}</h3>
+                <div class="text-right text-sm">
+                    <p>From ${formatDate(ad.start_date)} to ${formatDate(ad.end_date)}</p>
+                    <span class="${ad.status === 'OUVERT' ? 'text-green-200' : 'text-gray-300'} font-semibold">
                         ${ad.status === 'OUVERT' ? 'Available' : 'Closed'}
-                        <span class="inline-flex items-center justify-center w-6 h-6 text-sm font-semibold rounded-full ${
-                        ad.status === 'OUVERT' ? 'bg-[#003a9b]' : 'bg-gray-400'
-                        }">
-                            <svg class="w-2.5 h-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 12">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5.917 5.724 10.5 15 1.5"/>
-                            </svg>
-                        </span>
-                    </aside>
-                </div>
-                <div class="p-2 add-item-content">
-                    <div class="flex justify-between">
-                        <p>${ad.company_address || 'Address not provided'}</p>
-                        <p><em>${formatSince(ad.create_date)}</em></p>
-                        <p>${getContractDuration(ad.start_date, ad.end_date)}</p>
-                    </div>
-                    <div class="flex justify-between mt-2">
-                        <h5>About the job offer :</h5>
-                        <p>${ad.contract_type || '—'}</p>
-                    </div>
-                    <div class="mt-4 w-3/4">
-                        <h4>${ad.company_name || 'Unknown company'}<hr></h4>
-                        <p class="text-pretty mt-2">${ad.description || 'No description.'}</p>
-                    </div>
-                    <button class="btn-learn-more mt-2" data-index = "${ad.data_index}">
-                        Learn more
-                        <div class="arrow-down"></div>
-                    </button>
+                    </span>
                 </div>
             </div>
-            <div class="text-white flex justify-end gap-4 items-center container-detail">
-                <aside><em>${ad.contract_number || 0} position${ad.contract_number > 1 ? 's' : ''} available${ad.contract_number > 1 ? 's' : ''}</em></aside>
-                <aside class="pr-2"><em>${ad.candidate_number || 0} application${ad.candidate_number > 1 ? 's' : ''}</em></aside>
+            <div class="bg-white text-black p-5 rounded-b-lg">
+                <div class="flex justify-between text-sm text-gray-700 mb-2">
+                    <p>${ad.company_address || 'Address not provided'}</p>
+                    <p><em>${formatSince(ad.create_date)}</em></p>
+                    <p>${getContractDuration(ad.start_date, ad.end_date)}</p>
+                </div>
+                <div class="mb-3">
+                    <h4 class="text-[#E4144F] font-semibold mb-1">${ad.company_name || 'Unknown company'}</h4>
+                    <p class="text-gray-700 text-sm line-clamp-3">${ad.description || 'No description provided.'}</p>
+                </div>
+                <hr class="border-[#E4144F] my-3">
+                <div class="flex justify-between items-center mt-3">
+                    <p class="text-[#003a9b] text-sm font-medium">${ad.contract_type || '—'} • ${getContractDuration(ad.start_date, ad.end_date)}</p>
+                    <button 
+                        class="btn-learn-more bg-[#E4144F] hover:bg-[#c30f43] text-white px-4 py-2 rounded-full text-sm shadow-md transition-all duration-200" 
+                        data-index="${ad.data_index}">
+                        Learn more
+                    </button>
+                </div>
+                <div class="flex justify-end gap-3 text-gray-500 text-xs mt-3">
+                    <span>${ad.contract_number || 0} position${ad.contract_number > 1 ? 's' : ''}</span>
+                    <span>${ad.candidate_number || 0} application${ad.candidate_number > 1 ? 's' : ''}</span>
+                </div>
             </div>
         </div>
     `;
     mainContainer.insertAdjacentHTML("beforeend", template);
 }
+
 function formatDate(dateStr) {
         if (!dateStr) {
             return "-";
@@ -162,75 +157,74 @@ function formatSince(dateStr) {
 }
 function displayAd(ad) {
     const template = `
-        <div class="container-add">
-            <div class="container-add-item">
-                <div class="flex p-2 justify-between">
-                    <h4>${ad.title}</h4>
-                    <p>Form ${formatDate(ad.start_date)} to ${formatDate(ad.end_date)}</p>
-                    <aside>
+        <div class="border-4 border-[#003a9b] rounded-xl shadow-lg w-11/12 sm:w-4/5 mx-auto my-8 p-1 bg-[#003a9b]">
+            <div class="bg-[#E4144F] text-white rounded-t-lg flex justify-between items-center p-4">
+                <h3 class="text-xl sm:text-2xl font-semibold">${ad.title}</h3>
+                <div class="text-right">
+                    <p class="text-sm">Form ${formatDate(ad.start_date)} to ${formatDate(ad.end_date)}</p>
+                    <span class="font-semibold ${ad.status === 'OUVERT' ? 'text-green-200' : 'text-gray-200'}">
                         ${ad.status === 'OUVERT' ? 'Available' : 'Closed'}
-                        <span class="inline-flex items-center justify-center w-6 h-6 text-sm font-semibold rounded-full ${
-                        ad.status === 'OUVERT' ? 'bg-[#003a9b]' : 'bg-gray-400'
-                        }">
-                            <svg class="w-2.5 h-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 12">
-                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5.917 5.724 10.5 15 1.5"/>
-                            </svg>
-                        </span>
-                    </aside>
+                    </span>
                 </div>
-                <div class="p-2 add-item-content">
-                    <div class="flex justify-between">
-                        <p>${ad.company_address || 'Address not provided'}</p>
-                        <p><em>${formatSince(ad.create_date)}</em></p>
-                        <p>${getContractDuration(ad.start_date, ad.end_date)}</p>
-                    </div>
-                    <div class="flex justify-between mt-2">
-                        <h5>About the job offer :</h5>
-                        <p>${ad.contract_type || '—'}</p>
-                    </div>
-                    <div class="mt-4 w-3/4">
-                        <div>
-                            <h4>${ad.company_name || 'Unknown company'} :<br>${ad.company_description}</h4><aside>Based at : ${ad.company_address}</aside><h4><hr></h4>
-                                <dl>
-                                    <dt>Activity sector :</dt>
-                                    <dd>${ad.company_sector || ''}</dd>
-                                    <dt>Our website :</dt>
-                                    <dd>
-                                        <a href="${ad.company_website.startsWith('http') ? ad.company_website : `https://${ad.company_website}`}"">${ad.company_website || ''}</a>
-                                    </dd>
-                                    <dt>Salary : ${ad.salary}.EU</dt>
-                                </dl>
-                        </div>
-                        <p class="text-pretty mt-2">${ad.description || 'No description.'}</p>
-                    </div>
-                    <div class="mt-4">
-                        <h4>The skills required : </h4>
-                       <table>
-                            <tbody>
-                                ${ad.skill_required
-                                  .split(',')
-                                  .map(skill => `<tr><td>${skill}</td></tr>`)
-                                  .join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                    <button class="btn-learn-more btn-return mt-2">
-                        Go back
+            </div>
+            <div class="bg-white text-black p-6 rounded-b-lg">
+                <div class="flex justify-between text-sm text-gray-700 mb-2">
+                    <p>${ad.company_address || 'Address not provided'}</p>
+                    <p><em>${formatSince(ad.create_date)}</em></p>
+                    <p>${getContractDuration(ad.start_date, ad.end_date)}</p>
+                </div>
+                <div class="mb-4">
+                    <h5 class="font-semibold text-[#003a9b] mb-1">About the job offer:</h5>
+                    <p>${ad.contract_type || '—'}</p>
+                </div>
+                <div class="mb-4">
+                    <h4 class="text-xl font-semibold text-[#E4144F]">${ad.company_name || 'Unknown company'} :</h4>
+                    <p class="italic">${ad.company_description || 'No company description provided.'}</p>
+                    <p class="mt-1 text-sm text-gray-700"><strong>Based at:</strong> ${ad.company_address || '-'}</p>
+                    <hr class="border-[#E4144F] my-3">
+                    <dl class="text-sm">
+                        <dt class="font-semibold text-[#003a9b]">Activity sector :</dt>
+                        <dd>${ad.company_sector || '-'}</dd>
+                        <dt class="font-semibold text-[#003a9b] mt-2">Our website :</dt>
+                        <dd>
+                            ${
+                                ad.company_website
+                                    ? `<a href="${ad.company_website.startsWith('http') ? ad.company_website : `https://${ad.company_website}`}" target="_blank" class="text-[#E4144F] underline">${ad.company_website}</a>`
+                                    : `<span class="text-gray-400">No website</span>`
+                            }
+                        </dd>
+                        <dt class="font-semibold text-[#003a9b] mt-2">Salary :</dt>
+                        <dd>${ad.salary ? `${ad.salary} €` : 'Not specified'}</dd>
+                    </dl>
+                </div>
+                <p class="text-gray-800 mb-4">${ad.description || 'No description provided.'}</p>
+                <div class="mb-4">
+                    <h4 class="font-semibold text-[#E4144F] mb-2">The skills required :</h4>
+                    <ul class="list-disc ml-6 text-gray-700">
+                        ${ad.skill_required
+                            .split(',')
+                            .map(skill => `<li>${skill.trim()}</li>`)
+                            .join('')}
+                    </ul>
+                </div>
+                <div class="flex justify-between text-sm text-gray-600 mt-4">
+                    <aside><em>${ad.contract_number || 0} position${ad.contract_number > 1 ? 's' : ''} available${ad.contract_number > 1 ? 's' : ''}</em></aside>
+                    <aside><em>${ad.candidate_number || 0} application${ad.candidate_number > 1 ? 's' : ''}</em></aside>
+                </div>
+                <div class="flex justify-end mt-6">
+                    <button class="btn-learn-more btn-return bg-[#003a9b] hover:bg-[#002b75] text-white px-6 py-2 rounded-full shadow-md transition-all duration-200">
+                        ← Go back
                     </button>
                 </div>
             </div>
-            <div class="text-white flex justify-end gap-4 items-center container-detail">
-                <aside><em>${ad.contract_number || 0} position${ad.contract_number > 1 ? 's' : ''} available${ad.contract_number > 1 ? 's' : ''}</em></aside>
-                <aside class="pr-2"><em>${ad.candidate_number || 0} application${ad.candidate_number > 1 ? 's' : ''}</em></aside>
-            </div>
         </div>
     `;
-    mainContainer.insertAdjacentHTML("beforeend", template);
 
-    var button = document.querySelector('.btn-return');
-    button.addEventListener('click', async function() {
+    mainContainer.innerHTML = template;
+
+    const button = document.querySelector('.btn-return');
+    button.addEventListener('click', async () => {
         mainContainer.innerHTML = "";
         await getAllAdvertisements(getAdvertisementById);
-    })
+    });
 }
-

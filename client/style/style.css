@@ -57,6 +57,43 @@ dd {
   margin-bottom: 1rem;
 }
 
+form > input {
+    width: 33.3%;
+}
+#drop-zone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 500px;
+  max-width: 100%;
+  height: 200px;
+  padding: 1em;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  color: slategray;
+  cursor: pointer;
+}
+
+#file-input {
+  display: none;
+}
+
+
+#preview li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  width: 100%;
+  height: 100px;
+}
+
+#preview img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
 .btn-learn-more {
     display: flex;
     justify-self: anchor-center;
@@ -105,4 +142,37 @@ dd {
 .add-item-content {
     background-color: white;
     color: black;
+}
+.input-field {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.input-field:focus {
+  box-shadow: 0 0 0 2px #003a9b50;
+}
+
+.btn-primary {
+  padding: 0.5rem 1.25rem;
+  background-color: #003a9b;
+  color: white;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background-color: #002b75;
+}
+
+.btn-secondary {
+  padding: 0.5rem 1.25rem;
+  background-color: #E4144F;
+  color: white;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  background-color: #c30f43;
 }
